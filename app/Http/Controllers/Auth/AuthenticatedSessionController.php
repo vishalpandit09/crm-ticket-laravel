@@ -31,9 +31,17 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
+        if (auth()->user()->is_blocked) {
+            auth()->logout();
+
+            return back()->withErrors([
+                'email' => 'Your account has been blocked by admin.',
+            ]);
+        }
+
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended(route('tickets.index', absolute: false));
     }
 
     /**

@@ -3,6 +3,7 @@ import Dropdown from '@/Components/Dropdown';
 import NavLink from '@/Components/NavLink';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink';
 import { Link, usePage } from '@inertiajs/react';
+import { router } from "@inertiajs/react";
 import { useState } from 'react';
 
 export default function AuthenticatedLayout({ header, children }) {
@@ -30,6 +31,24 @@ export default function AuthenticatedLayout({ header, children }) {
                                 >
                                     Dashboard
                                 </NavLink>
+                                {user.role === "admin" && (
+                                    <NavLink
+                                        href={route("admin.users")}
+                                        active={route().current("admin.users")}
+                                    >
+                                        Manage Users
+                                    </NavLink>
+                                )}
+                                {user.role === "admin" && (
+                                    <NavLink
+                                        href={route("admin.tickets")}
+                                        active={route().current("admin.tickets")}
+                                    >
+                                        Admin Tickets
+                                    </NavLink>
+                                )}
+
+
                             </div>
                         </div>
 
@@ -61,18 +80,14 @@ export default function AuthenticatedLayout({ header, children }) {
                                     </Dropdown.Trigger>
 
                                     <Dropdown.Content>
-                                        <Dropdown.Link
-                                            href={route('profile.edit')}
-                                        >
-                                            Profile
-                                        </Dropdown.Link>
-                                        <Dropdown.Link
-                                            href={route('logout')}
-                                            method="post"
-                                            as="button"
+                                        
+                                        <button
+                                            onClick={() => router.post(route('logout'))}
+                                            className="block w-full px-4 py-2 text-start text-gray-700 hover:bg-gray-100"
                                         >
                                             Log Out
-                                        </Dropdown.Link>
+                                        </button>
+
                                     </Dropdown.Content>
                                 </Dropdown>
                             </div>
@@ -147,16 +162,14 @@ export default function AuthenticatedLayout({ header, children }) {
                         </div>
 
                         <div className="mt-3 space-y-1">
-                            <ResponsiveNavLink href={route('profile.edit')}>
-                                Profile
-                            </ResponsiveNavLink>
-                            <ResponsiveNavLink
-                                method="post"
-                                href={route('logout')}
-                                as="button"
+                            
+                            <button
+                                onClick={() => router.post(route('logout'))}
+                                className="w-full text-start px-4 py-2 text-gray-700 hover:bg-gray-100"
                             >
                                 Log Out
-                            </ResponsiveNavLink>
+                            </button>
+
                         </div>
                     </div>
                 </div>

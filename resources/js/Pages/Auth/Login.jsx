@@ -93,8 +93,20 @@ export default function Login({ status, canResetPassword }) {
                     <PrimaryButton className="ms-4" disabled={processing}>
                         Log in
                     </PrimaryButton>
+                    
                 </div>
+                <div className="mt-4 text-center">
+                    <span className="text-sm text-gray-600">New here?</span>{" "}
+                    <Link
+                        href={route('register')}
+                        className="text-sm text-blue-600 hover:underline"
+                    >
+                        Register now
+                    </Link>
+                </div>
+
             </form>
         </GuestLayout>
+        
     );
 }
