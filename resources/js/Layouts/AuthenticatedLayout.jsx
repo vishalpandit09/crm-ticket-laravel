@@ -8,6 +8,8 @@ import { useState } from 'react';
 
 export default function AuthenticatedLayout({ header, children }) {
     const user = usePage().props.auth.user;
+    const roles = user?.roles ?? [];
+    const isAdmin = roles.includes("admin");
 
     const [showingNavigationDropdown, setShowingNavigationDropdown] =
         useState(false);
@@ -20,7 +22,7 @@ export default function AuthenticatedLayout({ header, children }) {
                         <div className="flex">
                             <div className="flex shrink-0 items-center">
                                 <Link href="/">
-                                    <ApplicationLogo className="block h-9 w-auto fill-current text-gray-800" />
+                                    <ApplicationLogo className="block h-7 w-auto fill-current text-gray-800" />
                                 </Link>
                             </div>
 
@@ -32,7 +34,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                     Dashboard
                                 </NavLink>
 
-                                {user.role === "user" && (
+                                {!isAdmin && (
                                     <NavLink
                                         href={route("tickets.index")}
                                         active={route().current("tickets.*")}
@@ -40,21 +42,23 @@ export default function AuthenticatedLayout({ header, children }) {
                                         Tickets
                                     </NavLink>
                                 )}
-                                {user.role === "admin" && (
-                                    <NavLink
-                                        href={route("admin.users")}
-                                        active={route().current("admin.users")}
-                                    >
-                                        Manage Users
-                                    </NavLink>
-                                )}
-                                {user.role === "admin" && (
-                                    <NavLink
-                                        href={route("admin.tickets")}
-                                        active={route().current("admin.tickets")}
-                                    >
-                                        Admin Tickets
-                                    </NavLink>
+
+                                {isAdmin && (
+                                    <>
+                                        <NavLink
+                                            href={route("admin.users")}
+                                            active={route().current("admin.users")}
+                                        >
+                                            Manage Users
+                                        </NavLink>
+                                    
+                                        <NavLink
+                                            href={route("admin.tickets")}
+                                            active={route().current("admin.tickets")}
+                                        >
+                                            Admin Tickets
+                                        </NavLink>
+                                    </>
                                 )}
 
 

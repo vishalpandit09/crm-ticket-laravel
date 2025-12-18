@@ -15,7 +15,7 @@ export default function Edit({ ticket, users }) {
     };
 
     return (
-        <AuthenticatedLayout header={<h2 className="text-xl font-bold">Edit Ticket (Admin)</h2>}>
+        <AuthenticatedLayout header={<h2 className="text-xl font-bold">Edit Ticket</h2>}>
             <div className="p-6">
                 <Link href={route("admin.tickets")} className="text-blue-600">
                     ← Back
