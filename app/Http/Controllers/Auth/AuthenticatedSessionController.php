@@ -41,6 +41,10 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        if (auth()->user()->isAdmin()) {
+        return redirect()->to('/admin/tickets');
+    }
+
         return redirect()->intended(route('tickets.index', absolute: false));
     }
 

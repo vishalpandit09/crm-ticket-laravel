@@ -31,6 +31,15 @@ export default function AuthenticatedLayout({ header, children }) {
                                 >
                                     Dashboard
                                 </NavLink>
+
+                                {user.role === "user" && (
+                                    <NavLink
+                                        href={route("tickets.index")}
+                                        active={route().current("tickets.*")}
+                                    >
+                                        Tickets
+                                    </NavLink>
+                                )}
                                 {user.role === "admin" && (
                                     <NavLink
                                         href={route("admin.users")}
